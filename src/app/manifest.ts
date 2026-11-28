@@ -12,13 +12,15 @@ export default async function manifest(): Promise<MetadataRoute.Manifest> {
     display: 'standalone',
     orientation: 'portrait',
     background_color: '#f3f4f6',
-    theme_color: 'var(--brand)',
+    theme_color: tenant.state_code === 'perth' || tenant.state_code === 'auex' ? '#b45309' : '#0d9488',
     lang: 'en-AU',
     categories: ['travel', 'lifestyle'],
-    icons: [
-      { src: '/brand/logo.webp?v=2', sizes: '192x192', type: 'image/webp', purpose: 'any' },
-      { src: '/brand/logo.webp?v=2', sizes: '512x512', type: 'image/webp', purpose: 'any' },
-    ],
+    icons: tenant.brandDir
+      ? [
+          { src: `${tenant.brandDir}/icon-192.png`, sizes: '192x192', type: 'image/png', purpose: 'any' },
+          { src: `${tenant.brandDir}/icon-512.png`, sizes: '512x512', type: 'image/png', purpose: 'any' },
+        ]
+      : [{ src: tenant.ogImage, sizes: '1200x630', type: 'image/webp', purpose: 'any' }],
     shortcuts: [
       { name: 'Destinations', short_name: 'Destinations', url: '/destinations/' },
       { name: 'Caravan parks', short_name: 'Parks', url: '/parks/' },

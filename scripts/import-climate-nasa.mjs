@@ -1,4 +1,7 @@
 #!/usr/bin/env node
+// RETIRED 1 Nov 2026: POWER's climatology T2M_MAX/T2M_MIN are the period's EXTREMES, not mean daily max/min, so this
+// stored e.g. Barossa "average" January highs of 47.5 C for 121 destinations. Use scripts/import-climate-nasa-daily.py.
+console.error('import-climate-nasa.mjs is retired: use python3 -I scripts/import-climate-nasa-daily.py --missing'); process.exit(1)
 // import-climate-nasa.mjs — fallback climate filler using NASA POWER
 // (free, unlimited, no key). Fills any destination missing climate normals
 // from Open-Meteo's rate-limited archive API.

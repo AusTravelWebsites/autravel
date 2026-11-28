@@ -13,6 +13,7 @@ import { Breadcrumbs } from '@/components/layout/Breadcrumbs'
 import { poiUrl } from '@/lib/poi'
 import { getDestinationSubMenu } from '@/lib/destination-submenu'
 import { ArticleView } from '@/app/articles/[slug]/page'
+import { canonicalHost } from '@/lib/canonical-host'
 
 export const revalidate = 600
 
@@ -194,7 +195,7 @@ export async function generateDestinationMetadata(slug: string): Promise<Metadat
   const title = rawTitle.length > 45 ? rawTitle.slice(0, 42).replace(/\s+\S*$/, '') + '…' : rawTitle
   const rawDesc = d.seo_description || d.intro || `Everything to see and do in ${d.name}, ${tenant.stateName}: tours, attractions, activities, caravan parks and landmarks.`
   const desc = rawDesc.length > 155 ? rawDesc.slice(0, 152).replace(/\s+\S*$/, '') + '…' : rawDesc
-  const url = `https://${tenant.host}/${d.slug}/`
+  const url = `https://${canonicalHost(tenant, d.state_code)}/${d.slug}/`
   return {
     title,
     description: desc,
@@ -228,7 +229,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     || (bodyFirst && bodyFirst.length > 60 ? bodyFirst : '')
     || `${a.title} — travel guide for ${tenant.stateName} from ${tenant.name}.`
   const desc = rawDesc.length > 155 ? rawDesc.slice(0, 152).replace(/\s+\S*$/, '') + '…' : rawDesc
-  const url = `https://${tenant.host}${a.legacy_path || `/articles/${a.slug}/`}`
+  const url = `https://${canonicalHost(tenant, a.state_code)}${a.legacy_path || `/articles/${a.slug}/`}`
   return {
     title,
     description: desc,

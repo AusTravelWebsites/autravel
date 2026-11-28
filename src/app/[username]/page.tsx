@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: Props) {
     const path = `/${username}/`
     const noSlashPath = `/${username}`
     const rows = await sql`
-      SELECT slug, legacy_path, title, excerpt, cover_image, seo_title, seo_description, noindex
+      SELECT slug, legacy_path, title, excerpt, cover_image, seo_title, seo_description, noindex, state_code
       FROM articles
       WHERE status = 'published'
         AND (${state}::text IS NULL OR state_code = ${state}::text)
@@ -38,7 +38,9 @@ export async function generateMetadata({ params }: Props) {
         || a.excerpt
         || `${a.title} — travel guide for ${tenant.stateName} from ${tenant.name}.`
       const desc = rawDesc.length > 155 ? rawDesc.slice(0, 152).replace(/\s+\S*$/, '') + '…' : rawDesc
-      const url = `https://${tenant.host}${a.legacy_path || `/articles/${a.slug}/`}`
+      // On the aggregator a state site's article is a copy: canonical to the owning site (lib/canonical-host.ts).
+      const { canonicalHost } = await import('@/lib/canonical-host')
+      const url = `https://${canonicalHost(tenant, a.state_code)}${a.legacy_path || `/articles/${a.slug}/`}`
       return {
         title,
         description: desc,

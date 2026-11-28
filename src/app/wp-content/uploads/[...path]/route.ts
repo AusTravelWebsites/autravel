@@ -40,8 +40,36 @@ const MIME: Record<string, string> = {
   '.json': 'application/json', '.txt': 'text/plain',
 }
 
+// The old WP sites were deleted on 4 Nov 2026. Every upload still referenced
+// by autravel content was first copied to R2 by
+// scripts/sync-legacy-uploads-to-r2.mjs (--only the referenced paths); a file
+// missing locally is streamed from R2 instead, at its original URL (Cloudflare
+// caches the response). Unreferenced old uploads were not kept.
+const R2_LEGACY_TENANTS = new Set(Object.keys(UPLOAD_DIRS))
+const R2_LEGACY_BASE = 'https://media.bugbitten.com/autravel/legacy-wp'
+
 function notFound() {
   return new Response('Not found', { status: 404 })
+}
+
+async function fromR2(state: string, rel: string) {
+  const url = `${R2_LEGACY_BASE}/${state}/${rel.split('/').map(encodeURIComponent).join('/')}`
+  let res: Response
+  try {
+    res = await fetch(url, { signal: AbortSignal.timeout(15000), cache: 'no-store' })
+  } catch {
+    return new Response('Upstream error', { status: 502 })
+  }
+  if (!res.ok || !res.body) return notFound()
+  const headers: Record<string, string> = {
+    'Content-Type': res.headers.get('content-type') || 'application/octet-stream',
+    'Cache-Control': 'public, max-age=31536000, immutable',
+  }
+  const len = res.headers.get('content-length')
+  if (len) headers['Content-Length'] = len
+  const lastModified = res.headers.get('last-modified')
+  if (lastModified) headers['Last-Modified'] = lastModified
+  return new Response(res.body, { status: 200, headers })
 }
 
 export async function GET(req: NextRequest, ctx: { params: Promise<{ path: string[] }> }) {
@@ -61,6 +89,9 @@ export async function GET(req: NextRequest, ctx: { params: Promise<{ path: strin
   try {
     stat = await fsp.stat(full)
   } catch {
+    if (full !== baseDir && R2_LEGACY_TENANTS.has(tenant.state_code)) {
+      return fromR2(tenant.state_code, full.slice(baseDir.length + 1))
+    }
     return notFound()
   }
   if (!stat.isFile()) return notFound()

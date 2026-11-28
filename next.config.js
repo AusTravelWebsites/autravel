@@ -46,6 +46,11 @@ const securityHeaders = [
 ]
 
 const nextConfig = {
+  // Side-by-side builds (1 Nov 2026): `NEXT_DIST_DIR=.next-new next build` leaves the live .next untouched until
+  // the cutover (mv), so the 3 running instances never read a half-written build. Unset = '.next'.
+  distDir: process.env.NEXT_DIST_DIR || '.next',
+  // Cap prerender workers on this 48-core box when asked (each worker holds its own DB pool; local PG is shared).
+  ...(process.env.NEXT_BUILD_CPUS ? { experimental: { cpus: Number(process.env.NEXT_BUILD_CPUS) } } : {}),
   typescript: { ignoreBuildErrors: true },
   eslint: { ignoreDuringBuilds: true },
   poweredByHeader: false,

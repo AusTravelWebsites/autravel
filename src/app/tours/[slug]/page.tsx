@@ -7,6 +7,7 @@ import { StateCode } from '@/lib/tenants'
 import { SaveButton } from '@/components/features/SaveButton'
 import { Breadcrumbs } from '@/components/layout/Breadcrumbs'
 import { sanitizeForEditor } from '@/lib/wp-html'
+import { canonicalHost } from '@/lib/canonical-host'
 
 // Render a tour's rich-text field. Old content is plain text with \n line
 // breaks; new content (edited via /admin/tours/[id]/edit) is real HTML with
@@ -104,7 +105,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const rawDesc = tour.summary_ai || `${tour.title} — tour in ${[tour.city, tour.country].filter(Boolean).join(', ')}`
   // 155 chars keeps the snippet inside Google's typical desktop cut-off.
   const desc = rawDesc.length > 155 ? rawDesc.slice(0, 152).replace(/\s+\S*$/, '') + '…' : rawDesc
-  const url = `https://${tenant.host}/tours/${tour.slug}/`
+  const url = `https://${canonicalHost(tenant, tour.state_code)}/tours/${tour.slug}/`
   return {
     title,
     description: desc,
@@ -128,7 +129,7 @@ export default async function TourDetailPage({ params }: { params: Params }) {
 
   const gallery = (tour.images || []).filter(Boolean)
   const partnerLabel = tour.source === 'viator' ? 'Viator' : tour.source === 'wetravel' ? 'WeTravel' : 'our partners'
-  const canonical = `https://${tenant.host}/tours/${tour.slug}/`
+  const canonical = `https://${canonicalHost(tenant, tour.state_code)}/tours/${tour.slug}/`
   const breadcrumb = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',

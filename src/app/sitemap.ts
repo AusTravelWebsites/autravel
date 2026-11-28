@@ -1,6 +1,8 @@
 import type { MetadataRoute } from 'next'
 import { db } from '@/lib/db'
 import { getTenant, stateFilterValue } from '@/lib/get-tenant'
+// Aggregator (aunztravel): rows owned by another site canonicalise to that site, so they stay out of this sitemap.
+import { OWNER_SITE_CODES } from '@/lib/canonical-host'
 import { trailsCopy } from '@/lib/trails'
 
 export const revalidate = 3600
@@ -57,6 +59,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       SELECT slug, hero_image, COALESCE(updated_at, created_at) AS lm
       FROM destinations
       WHERE active = true AND (${state}::text IS NULL OR state_code = ${state}::text)
+        AND (${state}::text IS NOT NULL OR coalesce(state_code, '') <> ALL(${OWNER_SITE_CODES}::text[]))
       LIMIT 5000`
     destinations = (rows as any[]).map(d => {
       const e: Entry = { url: `${SITE}/${d.slug}/`, lastModified: d.lm ? new Date(d.lm) : now, changeFrequency: 'weekly', priority: 0.9 }
@@ -70,6 +73,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       SELECT slug, cover_image, COALESCE(updated_at, created_at) AS lm
       FROM parks
       WHERE active = true AND (${state}::text IS NULL OR state_code = ${state}::text)
+        AND (${state}::text IS NOT NULL OR coalesce(state_code, '') <> ALL(${OWNER_SITE_CODES}::text[]))
       ORDER BY COALESCE(updated_at, created_at) DESC
       LIMIT 20000`
     parks = (rows as any[]).map(p => {
@@ -84,6 +88,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       SELECT slug, cover_image, COALESCE(updated_at, source_fetched_at, created_at) AS lm
       FROM tours
       WHERE active = true AND (${state}::text IS NULL OR state_code = ${state}::text)
+        AND (${state}::text IS NOT NULL OR coalesce(state_code, '') <> ALL(${OWNER_SITE_CODES}::text[]))
       ORDER BY COALESCE(updated_at, source_fetched_at, created_at) DESC
       LIMIT 20000`
     tours = (rows as any[]).map(t => {
@@ -111,6 +116,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       WHERE status = 'published'
         AND (noindex IS NULL OR noindex = false)
         AND (${state}::text IS NULL OR state_code = ${state}::text)
+        AND (${state}::text IS NOT NULL OR coalesce(state_code, '') <> ALL(${OWNER_SITE_CODES}::text[]))
         AND NOT EXISTS (
           SELECT 1 FROM redirects r
           WHERE r.is_active
@@ -152,6 +158,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       SELECT state_code, from_slug, to_slug, updated_at
       FROM distance_pairs
       WHERE (${state}::text IS NULL OR state_code = ${state}::text)
+        AND (${state}::text IS NOT NULL OR coalesce(state_code, '') <> ALL(${OWNER_SITE_CODES}::text[]))
       LIMIT 5000`
     distances = (rows as any[]).flatMap(p => {
       const lm = p.updated_at ? new Date(p.updated_at) : now

@@ -12,6 +12,7 @@ import { Breadcrumbs } from '@/components/layout/Breadcrumbs'
 import { demoteBodyH1s, processWpShortcodes, leadImageBelowIntro, externalLinksNewTab, insertAdUnits, extractFaq } from '@/lib/wp-html'
 import { getAdSlots, adUnitHtml, type AdSlots } from '@/lib/ads'
 import type { SubMenuGroup } from '@/lib/destination-submenu'
+import { canonicalHost } from '@/lib/canonical-host'
 
 export const revalidate = 600
 
@@ -63,7 +64,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     || (bodyFirstSentence && bodyFirstSentence.length > 60 ? bodyFirstSentence : '')
     || `${a.title} — travel guide for ${tenant.stateName} from ${tenant.name}.`
   const desc = rawDesc.length > 155 ? rawDesc.slice(0, 152).replace(/\s+\S*$/, '') + '…' : rawDesc
-  const url = `https://${tenant.host}${a.legacy_path || `/articles/${a.slug}/`}`
+  const url = `https://${canonicalHost(tenant, a.state_code)}${a.legacy_path || `/articles/${a.slug}/`}`
   return {
     title,
     description: desc,
@@ -99,7 +100,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
 
 export function ArticleView({ article: a, tenant, author, destinationSubMenu, adSlots }: {
   article: Article
-  tenant: { host: string; name: string; stateName: string }
+  tenant: { host: string; name: string; stateName: string; brandDir?: string; ogImage?: string; aggregator?: boolean }
   author?: AuthorProfile | null
   /** Hand-placed AdSense slots for this tenant. Omitted or empty = no ads. */
   adSlots?: AdSlots
@@ -108,7 +109,7 @@ export function ArticleView({ article: a, tenant, author, destinationSubMenu, ad
    *  can render the same nav users see on the destination overview. */
   destinationSubMenu?: { destinationName: string; groups: SubMenuGroup[] } | null
 }) {
-  const canonical = `https://${tenant.host}${a.legacy_path || `/articles/${a.slug}/`}`
+  const canonical = `https://${canonicalHost(tenant, a.state_code)}${a.legacy_path || `/articles/${a.slug}/`}`
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Article',
@@ -121,7 +122,7 @@ export function ArticleView({ article: a, tenant, author, destinationSubMenu, ad
           url: author?.slug ? `https://${tenant.host}/authors/${author.slug}/` : undefined,
           jobTitle: author?.role || undefined }
       : undefined,
-    publisher: { '@type': 'Organization', name: tenant.name, logo: { '@type': 'ImageObject', url: `https://${tenant.host}/favicon.ico` } },
+    publisher: { '@type': 'Organization', name: tenant.name, logo: { '@type': 'ImageObject', url: tenant.brandDir ? `https://${tenant.host}${tenant.brandDir}/icon-512.png` : (tenant.ogImage || `https://${tenant.host}/favicon.ico`) } },
     mainEntityOfPage: canonical,
   }
   const breadcrumb = {

@@ -15,6 +15,8 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import postgres from 'postgres'
 import Anthropic from '@anthropic-ai/sdk'
+import { createRequire } from 'node:module'
+const claude = createRequire(import.meta.url)('/root/seo-toolkit/claude-batch.cjs') // Batch API, half price (5 Nov 2026)
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const DRY = process.argv.includes('--dry-run')
@@ -221,13 +223,13 @@ async function main() {
   log(`  external links: ${externalLinks.map(l => l.url).join(', ')}`)
   log(`  image: ${imageKey}`)
 
-  const resp = await anthropic.messages.create({
+  const resp = await claude.create({
     model: MODEL,
     max_tokens: 8000,
     system: buildSystemPrompt(persona),
     output_config: { format: { type: 'json_schema', schema: RESPONSE_SCHEMA } },
     messages: [{ role: 'user', content: buildUserPrompt({ topic, internalLinks, externalLinks }) }],
-  })
+  }, { site: 'autravel', job: 'perth-trails-autowriter', dailyUsd: 1 })
   const textBlock = resp.content.find(b => b.type === 'text')
   if (!textBlock) throw new Error('no text block in response')
   const obj = JSON.parse(textBlock.text)

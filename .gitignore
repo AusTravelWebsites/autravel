@@ -47,3 +47,7 @@ next.config.js.bak
 # Temp working files
 tmp/
 .cache/
+
+# Build output kept beside .next by deploys (29 Nov 2026: .next-prev/cache had a 243 MB file, so GitHub refused
+# every nightly backup push from 1 Nov).
+/.next-*/

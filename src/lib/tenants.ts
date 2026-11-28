@@ -74,6 +74,10 @@ export interface TenantConfig {
    *  would also bleed in 'uk'/New Forest). Threaded through the park surfaces via
    *  parkStatesFor() exactly like tourStateCodes. */
   scopeStates?: StateCode[]
+  /** Folder under public/ with this site's own icon set (icon-512.png, icon-192.png, apple-touch-icon.png,
+   *  favicon-32.png), made by scripts/gen-travel-brand.py. Unset => icons fall back to ogImage. Added 1 Nov 2026:
+   *  the 8 travel sites had been showing the BugBitten mascot logo as favicon, og:image and Organization.logo. */
+  brandDir?: string
 }
 
 export const TENANTS: Record<StateCode, TenantConfig> = {
@@ -87,7 +91,8 @@ export const TENANTS: Record<StateCode, TenantConfig> = {
     regionCode: 'AU-QLD',
     viatorDestIds: [],
     gaId: 'G-6CTMY5J0HL',
-    ogImage: 'https://qldtravel.com.au/brand/logo.webp?v=2',
+    ogImage: 'https://qldtravel.com.au/brand/qld/og.png?v=1',
+    brandDir: '/brand/qld',
     heroImage: 'https://media.bugbitten.com/autravel/hero/qld.webp',
     heroCredit: 'Whitehaven Beach, Whitsundays',
     tagline: 'Tours, caravan parks & destinations across Queensland.',
@@ -105,7 +110,8 @@ export const TENANTS: Record<StateCode, TenantConfig> = {
     regionCode: 'AU-NSW',
     viatorDestIds: [],
     gaId: 'G-JT4D0HGEX3',
-    ogImage: 'https://nswtravel.com.au/brand/logo.webp?v=2',
+    ogImage: 'https://nswtravel.com.au/brand/nsw/og.png?v=1',
+    brandDir: '/brand/nsw',
     heroImage: 'https://media.bugbitten.com/autravel/hero/nsw.webp',
     heroCredit: 'Sydney Opera House & Harbour Bridge',
     tagline: 'Tours, caravan parks & destinations across New South Wales.',
@@ -123,7 +129,8 @@ export const TENANTS: Record<StateCode, TenantConfig> = {
     regionCode: 'AU-NT',
     viatorDestIds: [],
     gaId: 'G-SK7BVSYLHC',
-    ogImage: 'https://nttravel.com.au/brand/logo.webp?v=2',
+    ogImage: 'https://nttravel.com.au/brand/nt/og.png?v=1',
+    brandDir: '/brand/nt',
     heroImage: 'https://media.bugbitten.com/autravel/hero/nt.webp',
     heroCredit: 'Uluru, Red Centre',
     tagline: 'Tours, caravan parks & destinations across the Northern Territory.',
@@ -141,7 +148,8 @@ export const TENANTS: Record<StateCode, TenantConfig> = {
     regionCode: 'AU-WA',
     viatorDestIds: [],
     gaId: 'G-0W74RDZF8T',
-    ogImage: 'https://watravel.com.au/brand/logo.webp?v=2',
+    ogImage: 'https://watravel.com.au/brand/wa/og.png?v=1',
+    brandDir: '/brand/wa',
     heroImage: 'https://media.bugbitten.com/autravel/hero/wa.webp',
     heroCredit: 'Rottnest Island lagoon',
     tagline: 'Tours, caravan parks & destinations across Western Australia.',
@@ -159,7 +167,8 @@ export const TENANTS: Record<StateCode, TenantConfig> = {
     regionCode: 'AU-SA',
     viatorDestIds: [],
     gaId: 'G-QWFWW5907J',
-    ogImage: 'https://satravel.net.au/brand/logo.webp?v=2',
+    ogImage: 'https://satravel.net.au/brand/sa/og.png?v=1',
+    brandDir: '/brand/sa',
     heroImage: 'https://media.bugbitten.com/autravel/hero/sa.webp',
     heroCredit: 'Kangaroos on a South Australian beach',
     tagline: 'Tours, caravan parks & destinations across South Australia.',
@@ -177,7 +186,8 @@ export const TENANTS: Record<StateCode, TenantConfig> = {
     regionCode: 'AU-TAS',
     viatorDestIds: [],
     gaId: 'G-4N9T0172T1',
-    ogImage: 'https://tastravel.net.au/brand/logo.webp?v=2',
+    ogImage: 'https://tastravel.net.au/brand/tas/og.png?v=1',
+    brandDir: '/brand/tas',
     heroImage: 'https://media.bugbitten.com/autravel/hero/tas.webp',
     heroCredit: 'Cradle Mountain, Tasmania',
     tagline: 'Tours, caravan parks & destinations across Tasmania.',
@@ -195,7 +205,8 @@ export const TENANTS: Record<StateCode, TenantConfig> = {
     regionCode: 'AU-VIC',
     viatorDestIds: [],
     gaId: 'G-81MRKJYMSE',
-    ogImage: 'https://victravel.com.au/brand/logo.webp?v=2',
+    ogImage: 'https://victravel.com.au/brand/vic/og.png?v=1',
+    brandDir: '/brand/vic',
     heroImage: 'https://media.bugbitten.com/autravel/hero/vic.webp',
     heroCredit: 'Twelve Apostles, Great Ocean Road',
     tagline: 'Tours, caravan parks & destinations across Victoria.',
@@ -213,7 +224,8 @@ export const TENANTS: Record<StateCode, TenantConfig> = {
     regionCode: null,
     viatorDestIds: null,
     gaId: 'G-Y3H4S6QSMQ',
-    ogImage: 'https://aunztravel.com.au/brand/logo.webp?v=2',
+    ogImage: 'https://aunztravel.com.au/brand/aunz/og.png?v=1',
+    brandDir: '/brand/aunz',
     heroImage: 'https://media.bugbitten.com/autravel/hero/aunz.webp',
     heroCredit: 'Outback Australia',
     tagline: 'Tours, caravan parks & destinations right across Australia.',

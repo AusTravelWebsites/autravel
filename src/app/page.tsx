@@ -106,12 +106,14 @@ export default async function HomePage() {
         <div aria-hidden="true" style={{ position: 'absolute' as const, inset: 0, background: 'linear-gradient(180deg, rgba(15,23,42,0.45) 0%, rgba(15,23,42,0.55) 50%, rgba(15,23,42,0.70) 100%)', zIndex: 1 }} />
         <div style={{ position: 'relative' as const, zIndex: 2, maxWidth: 920, margin: '0 auto', textShadow: '0 2px 16px rgba(0,0,0,0.5)' }}>
           <div style={{ fontSize: 12, letterSpacing: 2, textTransform: 'uppercase' as const, color: 'rgba(255,255,255,0.92)', fontWeight: 700, marginBottom: 14 }}>
-            {tenant.name}
+            {tenant.brandDir ? `${scope} travel guide` : tenant.name}
           </div>
+          {/* The site's own name leads the H1 so each travel site is clearly the page for its brand search
+              ("QLD Travel", "NSW Travel"). Before 1 Nov 2026 the name sat only in the small eyebrow above. */}
           <h1 style={{ fontFamily: 'Georgia, serif', fontWeight: 800, fontSize: 'clamp(32px,6vw,54px)', margin: '0 0 16px', lineHeight: 1.1, color: '#fff' }}>
             {tenant.aggregator
-              ? 'Plan your Australian trip'
-              : `Everything to see and do in ${scope}`}
+              ? (tenant.brandDir ? `${tenant.name}: plan your Australian trip` : 'Plan your Australian trip')
+              : tenant.brandDir ? `${tenant.name}: everything to see and do in ${scope}` : `Everything to see and do in ${scope}`}
           </h1>
           <p style={{ fontSize: 18, color: '#fff', maxWidth: 700, margin: '0 auto 26px', lineHeight: 1.55 }}>
             {tenant.tagline} Our small team — Mick, Beth, Sam and Jess — has been knocking around {scope} for a while; this is the trip planner we wish we'd had ten years ago.

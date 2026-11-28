@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation'
 import { db } from '@/lib/db'
 import { getTenant, stateFilterValue } from '@/lib/get-tenant'
 import { TENANTS } from '@/lib/tenants'
+import { canonicalHost } from '@/lib/canonical-host'
 
 export const revalidate = 86400
 
@@ -101,7 +102,7 @@ export async function generateMetadata({ params }: { params: Promise<{ state: st
   const mm = data.pair.duration_min % 60
   const title = `${fromName} to ${toName} — drive distance & time`
   const desc = `${fromName} to ${toName} is about ${km} km by road, roughly ${hh} h ${mm} m driving. Suggested stops, caravan parks and tours along the way.`
-  const url = `https://${tenant.host}/distances/${state}/${pair}/`
+  const url = `https://${canonicalHost(tenant, state)}/distances/${state}/${pair}/`
   return {
     title: title.length > 60 ? title.slice(0, 57) + '…' : title,
     description: desc,
@@ -137,7 +138,7 @@ export default async function DistancePairPage({ params }: { params: Promise<{ s
   const fuelLitres = (km / 100) * 9 // ~9L/100km caravan-tow estimate
   const fuelCost = fuelLitres * 1.95 // typical AU regional unleaded mid-2026
   const longDrive = data.pair.duration_min > 5 * 60
-  const canonical = `https://${tenant.host}/distances/${state}/${fromSlug}-to-${toSlug}/`
+  const canonical = `https://${canonicalHost(tenant, state)}/distances/${state}/${fromSlug}-to-${toSlug}/`
 
   // Reverse-direction sister page link
   const reverseUrl = `/distances/${state}/${toSlug}-to-${fromSlug}/`

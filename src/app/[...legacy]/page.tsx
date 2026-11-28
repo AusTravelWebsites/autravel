@@ -18,6 +18,8 @@ import { getTenant, stateFilterValue } from '@/lib/get-tenant'
 import { StateCode } from '@/lib/tenants'
 import { ArticleView } from '@/app/articles/[slug]/page'
 import { getAdSlots } from '@/lib/ads'
+import { placeTitle } from '@/lib/place-title'
+import { canonicalHost } from '@/lib/canonical-host'
 
 // Look up an admin-configured redirect row for this path, tenant-scoped.
 // Returns the destination path or null if no match.
@@ -85,7 +87,8 @@ export async function generateMetadata({ params }: { params: Promise<{ legacy: s
   const a = await getByLegacyPath(legacy, stateFilterValue(tenant))
   if (!a) return {}
   // Layout's title template adds " · {tenant.name}" (~13–17 chars) — budget ≤45 raw chars to keep total ≤60.
-  const rawTitle = a.seo_title || a.title
+  // Bare section titles ("Accommodation") get their place prefixed: see lib/place-title.ts.
+  const rawTitle = a.seo_title || await placeTitle(a.title, a.legacy_path, stateFilterValue(tenant))
   const title = rawTitle.length > 45 ? rawTitle.slice(0, 42).replace(/\s+\S*$/, '') + '…' : rawTitle
   const bodyFirst = a.body_html ? String(a.body_html).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().split(/(?<=[.!?])\s/).slice(0, 2).join(' ') : ''
   const rawDesc = a.seo_description
@@ -93,7 +96,7 @@ export async function generateMetadata({ params }: { params: Promise<{ legacy: s
     || (bodyFirst && bodyFirst.length > 60 ? bodyFirst : '')
     || `${a.title} — travel guide for ${tenant.stateName} from ${tenant.name}.`
   const desc = rawDesc.length > 155 ? rawDesc.slice(0, 152).replace(/\s+\S*$/, '') + '…' : rawDesc
-  const url = `https://${tenant.host}${a.legacy_path || `/articles/${a.slug}/`}`
+  const url = `https://${canonicalHost(tenant, a.state_code)}${a.legacy_path || `/articles/${a.slug}/`}`
   return {
     title,
     description: desc,
@@ -145,7 +148,8 @@ export default async function LegacyRoute({ params }: { params: Promise<{ legacy
       }
     } catch {}
     const adSlots = await getAdSlots(tenant.state_code)
-    return <ArticleView article={article} tenant={tenant} author={author} destinationSubMenu={destinationSubMenu} adSlots={adSlots}/>
+    const shown = { ...article, title: await placeTitle(article.title, article.legacy_path, state) }   // H1 + JSON-LD headline
+    return <ArticleView article={shown} tenant={tenant} author={author} destinationSubMenu={destinationSubMenu} adSlots={adSlots}/>
   }
 
   // 3. Dead legacy `.html` URL with no article — redirect to the closest

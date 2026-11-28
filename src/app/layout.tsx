@@ -47,10 +47,24 @@ export async function generateMetadata(): Promise<Metadata> {
       description: tenant.tagline,
       images: [tenant.ogImage],
     },
-    icons: { icon: tenant.ogImage, apple: tenant.ogImage },
+    // Each travel site's own icon set (brandDir). Before 1 Nov 2026 all 8 showed the BugBitten logo here.
+    icons: tenant.brandDir
+      ? {
+          icon: [
+            { url: `${tenant.brandDir}/favicon-32.png`, sizes: '32x32', type: 'image/png' },
+            { url: `${tenant.brandDir}/icon-192.png`, sizes: '192x192', type: 'image/png' },
+          ],
+          apple: `${tenant.brandDir}/apple-touch-icon.png`,
+        }
+      : { icon: tenant.ogImage, apple: tenant.ogImage },
   }
 }
-export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: 'var(--brand)' }
+// theme-color must be a real colour (a CSS var is not read by browsers); per tenant to match --brand.
+export async function generateViewport(): Promise<Viewport> {
+  const tenant = await getTenant()
+  const ochre = tenant.state_code === 'perth' || tenant.state_code === 'auex'
+  return { width: 'device-width', initialScale: 1, themeColor: ochre ? '#b45309' : '#0d9488' }
+}
 
 import { unstable_cache } from 'next/cache'
 
@@ -198,8 +212,9 @@ try {
             '@type': 'Organization',
             '@id': `${SITE_URL}/#org`,
             name: tenant.name,
+            ...(tenant.brandDir ? { alternateName: [`${tenant.stateName} Travel`, tenant.host] } : {}),
             url: SITE_URL,
-            logo: tenant.ogImage,
+            logo: tenant.brandDir ? `${SITE_URL}${tenant.brandDir}/icon-512.png` : tenant.ogImage,
             sameAs: [],
           },
           {
@@ -207,6 +222,8 @@ try {
             '@id': `${SITE_URL}/#website`,
             url: SITE_URL,
             name: tenant.name,
+            // Google's site-name system reads WebSite.name/alternateName (e.g. "QLD Travel" / "Queensland Travel").
+            ...(tenant.brandDir ? { alternateName: [`${tenant.stateName} Travel`, tenant.host] } : {}),
             description: tenant.tagline,
             publisher: { '@id': `${SITE_URL}/#org` },
             potentialAction: {

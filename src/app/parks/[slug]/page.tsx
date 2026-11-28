@@ -7,6 +7,7 @@ import { StateCode } from '@/lib/tenants'
 import { SaveButton } from '@/components/features/SaveButton'
 import { DestinationWeather } from '@/components/features/DestinationWeather'
 import { Breadcrumbs } from '@/components/layout/Breadcrumbs'
+import { canonicalHost } from '@/lib/canonical-host'
 
 type Params = Promise<{ slug: string }>
 
@@ -176,7 +177,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const title = rawTitle.length > 45 ? rawTitle.slice(0, 42).replace(/\s+\S*$/, '') + '…' : rawTitle
   const rawDesc = park.seo_description || park.description_ai || park.description || `Caravan park at ${park.name}, ${[park.suburb, park.region].filter(Boolean).join(', ')}. Pricing, amenities, site types and availability.`
   const desc = rawDesc.length > 155 ? rawDesc.slice(0, 152).replace(/\s+\S*$/, '') + '…' : rawDesc
-  const url = `https://${tenant.host}/parks/${park.slug}/`
+  const url = `https://${canonicalHost(tenant, park.state_code)}/parks/${park.slug}/`
   return {
     title,
     description: desc,
@@ -202,7 +203,7 @@ export default async function ParkDetailPage({ params }: { params: Params }) {
 
   const [nearby, tours, osmNearby, alerts, nearestDests] = await Promise.all([getNearbyParks(park), getNearbyTours(park), getNearbyOsm(park.id), getNearbyAlerts(park), getNearestDestinations(park, tenant.state_code)])
   const rating = park.avg_rating ? Number(park.avg_rating) : (park.star_rating ? Number(park.star_rating) : null)
-  const canonical = `https://${tenant.host}/parks/${park.slug}/`
+  const canonical = `https://${canonicalHost(tenant, park.state_code)}/parks/${park.slug}/`
   const breadcrumb = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
