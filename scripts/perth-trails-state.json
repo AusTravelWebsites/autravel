@@ -1,6 +1,5 @@
 {
   "recent_topic_ids": [
-    "cc-kalamunda-vs-mundaring",
     "wh-araluen-botanic",
     "gt-segway-tours",
     "bt-swan-valley-wine-ride",
@@ -44,21 +43,22 @@
     "gp-swan-valley-beyond-wine",
     "bp-swan-river-loops",
     "wh-guildford-heritage",
-    "sg-tide-dependent-coast"
+    "sg-tide-dependent-coast",
+    "sg-winter-waterfalls"
   ],
   "recent_personas": [
-    "tess-marlowe",
     "nina-forrest",
     "dylan-cho",
     "tess-marlowe",
-    "nina-forrest"
+    "nina-forrest",
+    "tess-marlowe"
   ],
   "recent_images": [
-    "forest-walk-1",
     "coastal-walk",
     "bike-dirt-road",
     "bike-group",
-    "wildflowers"
+    "wildflowers",
+    "forest-walk-2"
   ],
-  "last_run_at": "2026-11-27T22:46:40.056Z"
+  "last_run_at": "2026-11-28T22:49:56.560Z"
 }
