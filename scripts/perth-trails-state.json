@@ -1,6 +1,5 @@
 {
   "recent_topic_ids": [
-    "bt-swan-valley-wine-ride",
     "wh-lesmurdie-falls",
     "gp-transport-to-trailheads",
     "wh-john-forrest-np",
@@ -44,21 +43,22 @@
     "sg-tide-dependent-coast",
     "sg-winter-waterfalls",
     "bp-freo-perth",
-    "fw-whiteman-park-walks"
+    "fw-whiteman-park-walks",
+    "bp-kwinana-loop"
   ],
   "recent_personas": [
-    "tess-marlowe",
     "nina-forrest",
     "tess-marlowe",
     "dylan-cho",
-    "nina-forrest"
+    "nina-forrest",
+    "dylan-cho"
   ],
   "recent_images": [
-    "bike-group",
     "wildflowers",
     "forest-walk-2",
     "bike-cyclist",
-    "forest-walk-3"
+    "forest-walk-3",
+    "bike-dirt-road"
   ],
-  "last_run_at": "2026-11-30T22:46:31.339Z"
+  "last_run_at": "2026-12-02T00:26:35.361Z"
 }
