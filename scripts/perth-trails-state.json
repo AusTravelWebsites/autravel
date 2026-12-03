@@ -1,6 +1,5 @@
 {
   "recent_topic_ids": [
-    "wh-lesmurdie-falls",
     "gp-transport-to-trailheads",
     "wh-john-forrest-np",
     "gt-kayak-bike-combo",
@@ -44,21 +43,22 @@
     "sg-winter-waterfalls",
     "bp-freo-perth",
     "fw-whiteman-park-walks",
-    "bp-kwinana-loop"
+    "bp-kwinana-loop",
+    "wh-bibbulmun-kalamunda"
   ],
   "recent_personas": [
-    "nina-forrest",
     "tess-marlowe",
     "dylan-cho",
     "nina-forrest",
-    "dylan-cho"
+    "dylan-cho",
+    "tess-marlowe"
   ],
   "recent_images": [
-    "wildflowers",
     "forest-walk-2",
     "bike-cyclist",
     "forest-walk-3",
-    "bike-dirt-road"
+    "bike-dirt-road",
+    "forest-walk-1"
   ],
-  "last_run_at": "2026-12-02T00:26:35.361Z"
+  "last_run_at": "2026-12-02T23:39:59.313Z"
 }
