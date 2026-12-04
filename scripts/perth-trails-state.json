@@ -1,6 +1,5 @@
 {
   "recent_topic_ids": [
-    "gp-transport-to-trailheads",
     "wh-john-forrest-np",
     "gt-kayak-bike-combo",
     "cp-caravan-parks-trailheads",
@@ -44,21 +43,22 @@
     "bp-freo-perth",
     "fw-whiteman-park-walks",
     "bp-kwinana-loop",
-    "wh-bibbulmun-kalamunda"
+    "wh-bibbulmun-kalamunda",
+    "cc-kalamunda-vs-mundaring"
   ],
   "recent_personas": [
-    "tess-marlowe",
     "dylan-cho",
     "nina-forrest",
     "dylan-cho",
-    "tess-marlowe"
+    "tess-marlowe",
+    "dylan-cho"
   ],
   "recent_images": [
-    "forest-walk-2",
     "bike-cyclist",
     "forest-walk-3",
     "bike-dirt-road",
-    "forest-walk-1"
+    "forest-walk-1",
+    "bike-group"
   ],
-  "last_run_at": "2026-12-02T23:39:59.313Z"
+  "last_run_at": "2026-12-03T22:37:07.490Z"
 }
