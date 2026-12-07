@@ -1,6 +1,5 @@
 {
   "recent_topic_ids": [
-    "cp-caravan-parks-trailheads",
     "bp-psp-network",
     "hg-manning-park",
     "bp-point-walter",
@@ -44,21 +43,22 @@
     "wh-bibbulmun-kalamunda",
     "cc-kalamunda-vs-mundaring",
     "gp-rottnest-beyond-bikes",
-    "gc-bike-shop-guide"
+    "gc-bike-shop-guide",
+    "fw-leschenaultia"
   ],
   "recent_personas": [
-    "dylan-cho",
     "tess-marlowe",
     "dylan-cho",
     "nina-forrest",
-    "dylan-cho"
+    "dylan-cho",
+    "nina-forrest"
   ],
   "recent_images": [
-    "bike-dirt-road",
     "forest-walk-1",
     "bike-group",
     "coastal-walk",
-    "bike-cyclist"
+    "bike-cyclist",
+    "forest-walk-3"
   ],
-  "last_run_at": "2026-12-06T00:21:23.200Z"
+  "last_run_at": "2026-12-07T00:50:46.477Z"
 }
