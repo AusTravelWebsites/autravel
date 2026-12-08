@@ -1,6 +1,5 @@
 {
   "recent_topic_ids": [
-    "bp-psp-network",
     "hg-manning-park",
     "bp-point-walter",
     "wh-hovea-falls",
@@ -44,21 +43,22 @@
     "cc-kalamunda-vs-mundaring",
     "gp-rottnest-beyond-bikes",
     "gc-bike-shop-guide",
-    "fw-leschenaultia"
+    "fw-leschenaultia",
+    "wh-lesmurdie-falls"
   ],
   "recent_personas": [
-    "tess-marlowe",
     "dylan-cho",
     "nina-forrest",
     "dylan-cho",
-    "nina-forrest"
+    "nina-forrest",
+    "tess-marlowe"
   ],
   "recent_images": [
-    "forest-walk-1",
     "bike-group",
     "coastal-walk",
     "bike-cyclist",
-    "forest-walk-3"
+    "forest-walk-3",
+    "forest-walk-2"
   ],
-  "last_run_at": "2026-12-07T00:50:46.477Z"
+  "last_run_at": "2026-12-07T23:44:16.777Z"
 }
