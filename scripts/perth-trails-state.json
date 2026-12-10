@@ -1,6 +1,5 @@
 {
   "recent_topic_ids": [
-    "bp-point-walter",
     "wh-hovea-falls",
     "bp-kep-track",
     "gt-guided-hills-walks",
@@ -44,21 +43,22 @@
     "gc-bike-shop-guide",
     "fw-leschenaultia",
     "wh-lesmurdie-falls",
-    "cc-psp-vs-riverside"
+    "cc-psp-vs-riverside",
+    "gt-kayak-bike-combo"
   ],
   "recent_personas": [
-    "nina-forrest",
     "dylan-cho",
     "nina-forrest",
     "tess-marlowe",
-    "dylan-cho"
+    "dylan-cho",
+    "mick-gallagher"
   ],
   "recent_images": [
-    "coastal-walk",
     "bike-cyclist",
     "forest-walk-3",
     "forest-walk-2",
-    "forest-walk-1"
+    "forest-walk-1",
+    "bike-group"
   ],
-  "last_run_at": "2026-12-09T00:53:46.371Z"
+  "last_run_at": "2026-12-09T23:04:14.768Z"
 }
