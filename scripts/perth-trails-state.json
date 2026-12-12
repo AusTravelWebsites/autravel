@@ -1,6 +1,5 @@
 {
   "recent_topic_ids": [
-    "bp-kep-track",
     "gt-guided-hills-walks",
     "sg-summer-coastal-walks",
     "gt-rottnest-tour-options",
@@ -44,21 +43,22 @@
     "wh-lesmurdie-falls",
     "cc-psp-vs-riverside",
     "gt-kayak-bike-combo",
-    "bp-psp-network"
+    "bp-psp-network",
+    "wh-araluen-botanic"
   ],
   "recent_personas": [
-    "nina-forrest",
     "tess-marlowe",
     "dylan-cho",
     "mick-gallagher",
-    "dylan-cho"
+    "dylan-cho",
+    "tess-marlowe"
   ],
   "recent_images": [
-    "forest-walk-3",
     "forest-walk-2",
     "forest-walk-1",
     "bike-group",
-    "bike-dirt-road"
+    "bike-dirt-road",
+    "wildflowers"
   ],
-  "last_run_at": "2026-12-10T22:48:12.455Z"
+  "last_run_at": "2026-12-11T23:24:05.995Z"
 }
