@@ -1,6 +1,5 @@
 {
   "recent_topic_ids": [
-    "gt-guided-hills-walks",
     "sg-summer-coastal-walks",
     "gt-rottnest-tour-options",
     "fw-lake-monger",
@@ -44,21 +43,22 @@
     "cc-psp-vs-riverside",
     "gt-kayak-bike-combo",
     "bp-psp-network",
-    "wh-araluen-botanic"
+    "wh-araluen-botanic",
+    "gp-transport-to-trailheads"
   ],
   "recent_personas": [
-    "tess-marlowe",
     "dylan-cho",
     "mick-gallagher",
     "dylan-cho",
-    "tess-marlowe"
+    "tess-marlowe",
+    "nina-forrest"
   ],
   "recent_images": [
-    "forest-walk-2",
     "forest-walk-1",
     "bike-group",
     "bike-dirt-road",
-    "wildflowers"
+    "wildflowers",
+    "coastal-walk"
   ],
-  "last_run_at": "2026-12-11T23:24:05.995Z"
+  "last_run_at": "2026-12-13T00:10:19.097Z"
 }
