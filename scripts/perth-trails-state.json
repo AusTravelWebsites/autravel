@@ -1,6 +1,5 @@
 {
   "recent_topic_ids": [
-    "fw-lake-monger",
     "wh-bold-park",
     "gp-freo-after-a-ride",
     "wh-kings-park",
@@ -44,21 +43,22 @@
     "wh-araluen-botanic",
     "gp-transport-to-trailheads",
     "wh-hovea-falls",
-    "bt-dwellingup-day-trip"
+    "bt-dwellingup-day-trip",
+    "gt-guided-hills-walks"
   ],
   "recent_personas": [
-    "dylan-cho",
     "tess-marlowe",
     "nina-forrest",
     "tess-marlowe",
-    "dylan-cho"
+    "dylan-cho",
+    "mick-gallagher"
   ],
   "recent_images": [
-    "bike-dirt-road",
     "wildflowers",
     "coastal-walk",
     "forest-walk-2",
-    "bike-cyclist"
+    "bike-cyclist",
+    "bike-group"
   ],
-  "last_run_at": "2026-12-15T00:24:45.628Z"
+  "last_run_at": "2026-12-15T22:38:13.790Z"
 }
