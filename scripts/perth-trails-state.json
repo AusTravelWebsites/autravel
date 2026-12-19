@@ -1,6 +1,5 @@
 {
   "recent_topic_ids": [
-    "wh-kings-park",
     "cc-rottnest-hire-vs-own-bike",
     "hg-kattamordo-trail",
     "gc-summer-riding",
@@ -44,21 +43,22 @@
     "bt-dwellingup-day-trip",
     "gt-guided-hills-walks",
     "wh-john-forrest-np",
-    "bp-kep-track"
+    "bp-kep-track",
+    "sg-wildflower-season"
   ],
   "recent_personas": [
-    "tess-marlowe",
     "dylan-cho",
     "mick-gallagher",
     "tess-marlowe",
-    "dylan-cho"
+    "dylan-cho",
+    "nina-forrest"
   ],
   "recent_images": [
-    "forest-walk-2",
     "bike-cyclist",
     "bike-group",
     "forest-walk-3",
-    "bike-dirt-road"
+    "bike-dirt-road",
+    "coastal-walk"
   ],
-  "last_run_at": "2026-12-18T00:56:14.729Z"
+  "last_run_at": "2026-12-18T23:10:00.157Z"
 }
