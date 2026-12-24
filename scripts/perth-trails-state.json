@@ -1,6 +1,5 @@
 {
   "recent_topic_ids": [
-    "cp-dwellingup-camping",
     "bp-heritage-rail-trails",
     "bt-guided-cycling-tours",
     "bp-reid-highway-loop",
@@ -44,21 +43,22 @@
     "bp-point-walter",
     "bt-swan-valley-wine-ride",
     "cp-caravan-parks-trailheads",
-    "wh-kings-park"
+    "wh-kings-park",
+    "gt-segway-tours"
   ],
   "recent_personas": [
-    "nina-forrest",
     "dylan-cho",
     "nina-forrest",
     "beth-hartley",
-    "tess-marlowe"
+    "tess-marlowe",
+    "mick-gallagher"
   ],
   "recent_images": [
-    "coastal-walk",
     "forest-walk-1",
     "bike-cyclist",
     "forest-walk-2",
-    "forest-walk-3"
+    "forest-walk-3",
+    "bike-group"
   ],
-  "last_run_at": "2026-12-22T22:19:29.946Z"
+  "last_run_at": "2026-12-23T23:22:24.197Z"
 }
