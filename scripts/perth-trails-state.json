@@ -1,6 +1,5 @@
 {
   "recent_topic_ids": [
-    "bt-guided-cycling-tours",
     "bp-reid-highway-loop",
     "sg-avon-descent",
     "bt-rottnest-loop",
@@ -44,21 +43,22 @@
     "cp-caravan-parks-trailheads",
     "wh-kings-park",
     "gt-segway-tours",
-    "fw-south-perth-foreshore"
+    "fw-south-perth-foreshore",
+    "cc-rottnest-hire-vs-own-bike"
   ],
   "recent_personas": [
-    "nina-forrest",
     "beth-hartley",
     "tess-marlowe",
     "mick-gallagher",
-    "nina-forrest"
+    "nina-forrest",
+    "dylan-cho"
   ],
   "recent_images": [
-    "bike-cyclist",
     "forest-walk-2",
     "forest-walk-3",
     "bike-group",
-    "coastal-walk"
+    "coastal-walk",
+    "forest-walk-1"
   ],
-  "last_run_at": "2026-12-24T22:25:20.242Z"
+  "last_run_at": "2026-12-25T23:56:58.725Z"
 }
