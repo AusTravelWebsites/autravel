@@ -1,6 +1,5 @@
 {
   "recent_topic_ids": [
-    "bt-rottnest-loop",
     "cp-serpentine-camping",
     "gc-tyres-surfaces",
     "gp-day-trips-from-perth",
@@ -44,21 +43,22 @@
     "fw-south-perth-foreshore",
     "cc-rottnest-hire-vs-own-bike",
     "hg-manning-park",
-    "gc-summer-riding"
+    "gc-summer-riding",
+    "bt-guided-cycling-tours"
   ],
   "recent_personas": [
-    "mick-gallagher",
     "nina-forrest",
     "dylan-cho",
     "nina-forrest",
-    "dylan-cho"
+    "dylan-cho",
+    "mick-gallagher"
   ],
   "recent_images": [
-    "bike-group",
     "coastal-walk",
     "forest-walk-1",
     "bike-dirt-road",
-    "wildflowers"
+    "wildflowers",
+    "forest-walk-3"
   ],
-  "last_run_at": "2026-12-27T23:36:07.323Z"
+  "last_run_at": "2026-12-28T22:40:00.422Z"
 }
